@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package compatibility;
+option go_package = "github.com/billyplus/fastproto/test/compatibility";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/any.proto"; // Standard imports to ensure mixed usage works
+import "google/protobuf/duration.proto";
+
+// Enum definition
+enum Status {
+  STATUS_UNKNOWN = 0;
+  STATUS_START = 1;
+  STATUS_RUNNING = 2;
+  STATUS_FINISHED = 3;
+}
+
+// Check if we can use imports from other packages
+message ImportedMessage {
+  google.protobuf.Timestamp created_at = 1;
+  google.protobuf.Duration duration = 2;
+}
+
+// Main compatibility message covering all field types
+message CompatibilityMsg {
+  // Scalar types
+  double double_field = 1;
+  float float_field = 2;
+  int32 int32_field = 3;
+  int64 int64_field = 4;
+  uint32 uint32_field = 5;
+  uint64 uint64_field = 6;
+  sint32 sint32_field = 7;
+  sint64 sint64_field = 8;
+  fixed32 fixed32_field = 9;
+  fixed64 fixed64_field = 10;
+  sfixed32 sfixed32_field = 11;
+  sfixed64 sfixed64_field = 12;
+  bool bool_field = 13;
+  string string_field = 14;
+  bytes bytes_field = 15;
+
+  // Repeated scalar types
+  repeated double double_list = 16;
+  repeated float float_list = 17;
+  repeated int32 int32_list = 18;
+  repeated int64 int64_list = 19;
+  repeated uint32 uint32_list = 20;
+  repeated uint64 uint64_list = 21;
+  repeated sint32 sint32_list = 22;
+  repeated sint64 sint64_list = 23;
+  repeated fixed32 fixed32_list = 24;
+  repeated fixed64 fixed64_list = 25;
+  repeated sfixed32 sfixed32_list = 26;
+  repeated sfixed64 sfixed64_list = 27;
+  repeated bool bool_list = 28;
+  repeated string string_list = 29;
+  repeated bytes bytes_list = 30;
+
+  // Maps
+  map<string, string> map_string_string = 31;
+  map<string, int32> map_string_int32 = 32;
+  map<int32, string> map_int32_string = 33;
+  map<int64, ImportedMessage> map_int64_msg = 34; // Map to message
+  map<uint32, Status> map_uint32_enum = 35;       // Map to enum
+
+  // Enums
+  Status status_field = 36;
+  repeated Status status_list = 37;
+
+  // Nested Messages
+  Nested nested_field = 38;
+  repeated Nested nested_list = 39;
+
+  // Oneof
+  oneof result {
+    string error_msg = 40;
+    int32 error_code = 41;
+    Nested success_response = 42;
+  }
+
+  // Recursive
+  CompatibilityMsg recursive_field = 43;
+
+  // Any
+  google.protobuf.Any any_field = 44;
+}
+
+message Nested {
+  string name = 1;
+  int32 id = 2;
+}
