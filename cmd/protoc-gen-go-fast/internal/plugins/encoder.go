@@ -53,6 +53,9 @@ func (p *encoder) GenerateMessage(gen *protogen.Plugin, g *protogen.GeneratedFil
 	p.GeneratedFile = g
 
 	g.P(`func (x *`, m.GoIdent.GoName, `) MarshalTo(data []byte) (n int, err error) {`)
+	g.P(`	if x == nil {`)
+	g.P(`		return 0, nil`)
+	g.P(`	}`)
 	if len(m.Fields) == 0 {
 		g.P(`	return 0, nil`)
 	} else {
@@ -66,6 +69,9 @@ func (p *encoder) GenerateMessage(gen *protogen.Plugin, g *protogen.GeneratedFil
 	g.P(`}`)
 	g.P()
 	g.P(`func (x *`, m.GoIdent.GoName, `) Marshal() ([]byte, error) {`)
+	g.P(`	if x == nil {`)
+	g.P(`		return nil, nil`)
+	g.P(`	}`)
 	if len(m.Fields) == 0 {
 		g.P(`	return []byte{}, nil`)
 	} else {
@@ -84,6 +90,9 @@ func (p *encoder) GenerateMessage(gen *protogen.Plugin, g *protogen.GeneratedFil
 
 func (p *encoder) genMarshalToSizedBuffer(f *protogen.File, m *protogen.Message) {
 	p.P(`func (x *`, m.GoIdent.GoName, `) AppendToSizedBuffer(data []byte) (ret []byte, err error) {`)
+	p.P(`	if x == nil {`)
+	p.P(`		return data, nil`)
+	p.P(`	}`)
 	if len(m.Fields) > 0 {
 		oneofList := make(map[*protogen.Oneof]bool, len(m.Fields))
 		for _, field := range m.Fields {
